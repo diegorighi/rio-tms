@@ -10,8 +10,6 @@ interface DRETableProps {
   className?: string;
 }
 
-// AIDEV-NOTE: DRE (Income Statement) table component with expandable rows
-// Displays financial data with proper formatting and hierarchy
 const DRETable: React.FC<DRETableProps> = ({
   data,
   isDraggable = false,
@@ -33,7 +31,6 @@ const DRETable: React.FC<DRETableProps> = ({
   };
 
   const handleDownload = (): void => {
-    // AIDEV-TODO: Implement actual download functionality (CSV/PDF export)
     onDownload?.();
     console.log('Download DRE data');
   };
@@ -76,7 +73,6 @@ const DRETable: React.FC<DRETableProps> = ({
           </td>
         </tr>
 
-        {/* AIDEV-NOTE: Render children inline when expanded - pushes content down with animation */}
         {isExpanded && hasChildren && item.children && (
           <>
             {item.children.map((child, index) => (
@@ -104,7 +100,6 @@ const DRETable: React.FC<DRETableProps> = ({
     );
   };
 
-  // AIDEV-NOTE: Inline expansion - children render within table, pushing content down
   return (
     <div className={`bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 overflow-hidden relative ${className}`}>
       {/* Drag handle in top-right corner */}

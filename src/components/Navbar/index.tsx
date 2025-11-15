@@ -3,16 +3,12 @@ import { ChevronDown, Check, Info, User } from 'lucide-react';
 import type { NavbarTab } from '../../types/dashboard.types';
 import { navbarTabs } from '../../utils/mockData';
 
-// AIDEV-NOTE: Static navbar component with TMS dropdown, navigation tabs, and utility icons
-// Follows mobile-first responsive design with proper ARIA labels for accessibility
-
 const Navbar: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<string>('dashboard');
 
   const handleTabClick = (tabId: string): void => {
     setActiveTab(tabId);
-    // AIDEV-TODO: Implement navigation logic when router is added
   };
 
   return (

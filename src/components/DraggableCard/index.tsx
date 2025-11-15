@@ -2,8 +2,6 @@ import React from 'react';
 import { GripVertical } from 'lucide-react';
 import type { DashboardCardProps } from '../../types/dashboard.types';
 
-// AIDEV-NOTE: Wrapper component for draggable dashboard cards
-// Provides consistent styling and drag handle for react-grid-layout integration
 const DraggableCard: React.FC<DashboardCardProps> = ({
   id,
   title,

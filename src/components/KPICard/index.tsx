@@ -6,8 +6,6 @@ interface KPICardProps {
   className?: string;
 }
 
-// AIDEV-NOTE: KPI Card component displaying key metrics with trend indicators
-// Uses imported SVG assets for trend arrows
 const KPICard: React.FC<KPICardProps> = ({ metric, className = '' }) => {
   const getTrendIcon = (): React.ReactNode => {
     if (!metric.trend) return null;

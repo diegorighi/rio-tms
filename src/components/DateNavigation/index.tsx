@@ -12,8 +12,6 @@ interface DateNavigationProps {
   onRangeChange?: (range: { start: Date | null; end: Date | null }) => void;
 }
 
-// AIDEV-NOTE: Date navigation component with integrated date range picker
-// Clicking on month/year opens calendar for range selection
 const DateNavigation: React.FC<DateNavigationProps> = ({ currentDate, onChange, onRangeChange }) => {
   const [showCalendar, setShowCalendar] = useState(false);
   const [dateRange, setDateRange] = useState<{ start: Date | null; end: Date | null }>({
@@ -46,7 +44,6 @@ const DateNavigation: React.FC<DateNavigationProps> = ({ currentDate, onChange, 
     const newMonth = currentDate.month === 0 ? 11 : currentDate.month - 1;
     const newYear = currentDate.month === 0 ? currentDate.year - 1 : currentDate.year;
     onChange({ month: newMonth, year: newYear });
-    // Reset to month view (clear custom range)
     setDateRange({
       start: new Date(newYear, newMonth, 1),
       end: new Date(newYear, newMonth + 1, 0),
@@ -57,7 +54,6 @@ const DateNavigation: React.FC<DateNavigationProps> = ({ currentDate, onChange, 
     const newMonth = currentDate.month === 11 ? 0 : currentDate.month + 1;
     const newYear = currentDate.month === 11 ? currentDate.year + 1 : currentDate.year;
     onChange({ month: newMonth, year: newYear });
-    // Reset to month view (clear custom range)
     setDateRange({
       start: new Date(newYear, newMonth, 1),
       end: new Date(newYear, newMonth + 1, 0),
@@ -76,7 +72,6 @@ const DateNavigation: React.FC<DateNavigationProps> = ({ currentDate, onChange, 
     if (onRangeChange) {
       onRangeChange(range);
     }
-    // Update month/year based on selected range start
     if (range.start) {
       onChange({
         month: range.start.getMonth(),
@@ -92,7 +87,6 @@ const DateNavigation: React.FC<DateNavigationProps> = ({ currentDate, onChange, 
   // Format the display text based on selected range
   const getDisplayText = (): string => {
     if (dateRange.start && dateRange.end) {
-      // Check if it's a full month (first day to last day)
       const isFirstDay = dateRange.start.getDate() === 1;
       const lastDayOfMonth = new Date(
         dateRange.end.getFullYear(),
@@ -105,30 +99,24 @@ const DateNavigation: React.FC<DateNavigationProps> = ({ currentDate, onChange, 
         dateRange.start.getFullYear() === dateRange.end.getFullYear();
 
       if (isFirstDay && isLastDay && isSameMonth) {
-        // Full month - show just month name and year
         return `${getMonthName(dateRange.start.getMonth())} ${dateRange.start.getFullYear()}`;
       }
 
-      // Check if it's a single day
       if (dateRange.start.getTime() === dateRange.end.getTime()) {
         return format(dateRange.start, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
       }
 
-      // Check if same month and year (but not full month)
       if (isSameMonth) {
         return `${format(dateRange.start, 'dd', { locale: ptBR })} - ${format(dateRange.end, "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}`;
       }
 
-      // Check if same year
       if (dateRange.start.getFullYear() === dateRange.end.getFullYear()) {
         return `${format(dateRange.start, "dd 'de' MMM", { locale: ptBR })} - ${format(dateRange.end, "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}`;
       }
 
-      // Different years
       return `${format(dateRange.start, "dd/MM/yyyy", { locale: ptBR })} - ${format(dateRange.end, "dd/MM/yyyy", { locale: ptBR })}`;
     }
 
-    // Default: show month and year
     return `${getMonthName(currentDate.month)} ${currentDate.year}`;
   };
 
@@ -165,7 +153,6 @@ const DateNavigation: React.FC<DateNavigationProps> = ({ currentDate, onChange, 
         </button>
       </div>
 
-      {/* Calendar Popup - Inline mode with smooth animation */}
       <div
         className={`absolute top-full left-0 right-0 mt-4 z-50 max-w-4xl mx-auto transition-all duration-300 ease-in-out overflow-hidden ${
           showCalendar

@@ -5,14 +5,11 @@ import Dashboard from './pages/Dashboard';
 import { sidebarItems } from './utils/mockData';
 import type { SidebarItem } from './types/dashboard.types';
 
-// AIDEV-NOTE: Root App component with main layout structure
-// Implements responsive layout with fixed navbar, collapsible sidebar, and main content area
 function App(): JSX.Element {
   const [currentPage, setCurrentPage] = useState<string>('dashboard');
 
   const handleSidebarItemClick = (item: SidebarItem): void => {
     setCurrentPage(item.id);
-    // AIDEV-TODO: Implement routing when React Router is added
     console.log('Navigate to:', item.path);
   };
 
@@ -38,7 +35,6 @@ function App(): JSX.Element {
 
         {/* Other pages with padding */}
         <div className="p-4 sm:p-6 lg:p-8">
-          {/* AIDEV-TODO: Add other pages as they are developed */}
           {currentPage === 'expenses' && (
             <div className="bg-white rounded-lg shadow p-6">
               <h1 className="text-2xl font-bold text-[#001E50]">Despesas</h1>
@@ -72,7 +68,6 @@ function App(): JSX.Element {
         </div>
       </main>
 
-      {/* AIDEV-NOTE: Skip to main content link for accessibility */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-20 focus:left-4 bg-[#00B8D4] text-white px-4 py-2 rounded-lg z-50"

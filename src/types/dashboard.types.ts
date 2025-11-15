@@ -1,6 +1,3 @@
-// AIDEV-NOTE: TypeScript interfaces for the TMS Dashboard following strict typing requirements
-// All types are explicitly defined to avoid any implicit 'any' types
-
 export interface FilterOption {
   value: string;
   label: string;
@@ -90,7 +87,6 @@ export interface DateNavigationState {
   year: number;
 }
 
-// AIDEV-NOTE: Grid layout types for react-grid-layout integration
 export interface GridLayoutItem {
   i: string;
   x: number;
@@ -116,7 +112,6 @@ export interface DashboardState {
   error: string | null;
 }
 
-// AIDEV-NOTE: Action types for state management if using useReducer pattern
 export type DashboardAction =
   | { type: 'SET_FILTER'; payload: { key: keyof DashboardFilters; value: string | null } }
   | { type: 'SET_DATE'; payload: DateNavigationState }

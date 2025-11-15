@@ -1,6 +1,3 @@
-// AIDEV-NOTE: Mock data generators for development and testing
-// These will be replaced with actual API calls in production
-
 import type {
   FilterOption,
   KPIMetric,
@@ -43,7 +40,6 @@ export const mockFilterOptions: Record<string, FilterOption[]> = {
   ],
 };
 
-// AIDEV-NOTE: KPI data using November values from the chart data
 export const mockKPIData: KPIMetric[] = [
   {
     id: 'balance',
@@ -57,8 +53,8 @@ export const mockKPIData: KPIMetric[] = [
     label: 'Despesa Total',
     value: 198500,
     formattedValue: 'R$ 198.500,00',
-    trend: 'down', // Down is bad for expenses (red arrow down)
-    trendValue: 4.5, // Increased 4.5% from October (bad trend)
+    trend: 'down',
+    trendValue: 4.5,
     color: 'red',
   },
   {
@@ -66,8 +62,8 @@ export const mockKPIData: KPIMetric[] = [
     label: 'Receita Total',
     value: 278000,
     formattedValue: 'R$ 278.000,00',
-    trend: 'up', // Up is good for revenue (green arrow up)
-    trendValue: 13.5, // Increased 13.5% from October (good trend)
+    trend: 'up',
+    trendValue: 13.5,
     color: 'green',
   },
   {
@@ -79,7 +75,6 @@ export const mockKPIData: KPIMetric[] = [
   },
 ];
 
-// AIDEV-NOTE: DRE data with realistic values based on November financial data
 export const mockDREData: DRELineItem[] = [
   {
     id: 'gross-revenue',
@@ -231,8 +226,6 @@ export const mockDREData: DRELineItem[] = [
   },
 ];
 
-// AIDEV-NOTE: Realistic mock data for financial evolution chart
-// Shows typical transportation company financial patterns with seasonal variations
 export const mockChartData: ChartDataPoint[] = [
   {
     month: 'DEZ',
@@ -301,7 +294,7 @@ export const mockChartData: ChartDataPoint[] = [
     month: 'SET',
     despesas: 205000,
     receitas: 198000,
-    lucro: -7000, // Negative profit month to show realistic variance
+    lucro: -7000,
     margemLucro: -3.54
   },
   {
@@ -320,7 +313,6 @@ export const mockChartData: ChartDataPoint[] = [
   },
 ];
 
-// AIDEV-NOTE: Sidebar items matching screenshot - only 4 icons
 export const sidebarItems: SidebarItem[] = [
   { id: 'home', icon: 'Home', label: 'Início', path: '/', isActive: true },
   { id: 'chat', icon: 'MessageSquare', label: 'Mensagens', path: '/chat' },
@@ -335,7 +327,6 @@ export const navbarTabs: NavbarTab[] = [
   { id: 'settings', label: 'CONFIGURAÇÕES', path: '/settings' },
 ];
 
-// AIDEV-NOTE: Format currency values for Brazilian Real
 export const formatCurrency = (value: number): string => {
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
@@ -343,7 +334,6 @@ export const formatCurrency = (value: number): string => {
   }).format(value);
 };
 
-// AIDEV-NOTE: Format percentage values
 export const formatPercentage = (value: number): string => {
   return new Intl.NumberFormat('pt-BR', {
     style: 'percent',
@@ -352,7 +342,6 @@ export const formatPercentage = (value: number): string => {
   }).format(value / 100);
 };
 
-// AIDEV-NOTE: Get month name in Portuguese
 export const getMonthName = (month: number): string => {
   const months = [
     'JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO',

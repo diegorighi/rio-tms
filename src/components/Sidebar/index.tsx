@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import type { SidebarItem } from '../../types/dashboard.types';
 
-// AIDEV-NOTE: Map icon names to Lucide React components
 const iconMap: Record<string, React.ElementType> = {
   Home,
   MessageSquare,
@@ -22,8 +21,6 @@ interface SidebarProps {
   onItemClick?: (item: SidebarItem) => void;
 }
 
-// AIDEV-NOTE: Sidebar component with responsive behavior - collapsible on mobile, fixed on desktop
-// Implements proper keyboard navigation and ARIA labels for accessibility
 const Sidebar: React.FC<SidebarProps> = ({ items, onItemClick }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [activeItem, setActiveItem] = useState<string>('dashboard');

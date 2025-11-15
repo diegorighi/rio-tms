@@ -22,8 +22,6 @@ import {
   mockChartData,
 } from '../../utils/mockData';
 
-// AIDEV-NOTE: Main Dashboard page component with flexible layout
-// Implements all dashboard widgets with responsive design and state management
 const Dashboard: React.FC = () => {
   // State management
   const [filters, setFilters] = useState<DashboardFilters>({
@@ -34,13 +32,11 @@ const Dashboard: React.FC = () => {
     motorista: null,
   });
 
-  // AIDEV-NOTE: Date navigation state (month/year only)
   const [currentDate, setCurrentDate] = useState<DateNavigationState>({
     month: 10, // November (0-indexed)
     year: 2025,
   });
 
-  // AIDEV-NOTE: Dashboard widgets order state for drag and drop
   type WidgetType = 'top-categories' | 'dre' | 'chart';
   const [widgetOrder, setWidgetOrder] = useState<WidgetType[]>([
     'top-categories',
@@ -51,12 +47,10 @@ const Dashboard: React.FC = () => {
   // Filter handlers
   const handleFilterChange = useCallback((key: keyof DashboardFilters, value: string | null) => {
     setFilters(prev => ({ ...prev, [key]: value }));
-    // AIDEV-TODO: Implement data fetching based on filter changes
   }, []);
 
   const handleDateChange = useCallback((date: DateNavigationState) => {
     setCurrentDate(date);
-    // AIDEV-TODO: Implement data fetching based on date changes
     console.log('Date changed:', date);
   }, []);
 

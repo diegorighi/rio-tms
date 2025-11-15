@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* AIDEV-NOTE: Root font-size set to 62.5% for easier rem calculations (1rem = 10px) */
 :root {
   font-size: 62.5%;
 
@@ -24,7 +23,6 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
-/* AIDEV-NOTE: Body font-size set to 1.6rem (16px) as base */
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -38,7 +36,6 @@ body {
   background-color: var(--vw-background);
 }
 
-/* AIDEV-NOTE: Accessibility - Ensure focus indicators are visible */
 *:focus-visible {
   outline: 2px solid var(--vw-teal);
   outline-offset: 2px;
@@ -63,7 +60,6 @@ body {
   background: #666;
 }
 
-/* AIDEV-NOTE: React Grid Layout styles */
 .react-grid-layout {
   position: relative;
   transition: height 200ms ease;

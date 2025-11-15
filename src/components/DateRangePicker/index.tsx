@@ -19,7 +19,6 @@ import {
 } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
-// AIDEV-NOTE: TypeScript interfaces for DateRangePicker component
 interface DateRange {
   start: Date | null;
   end: Date | null;
@@ -33,11 +32,9 @@ interface DateRangePickerProps {
   maxDate?: Date;
   placeholder?: string;
   className?: string;
-  inline?: boolean; // New prop: render calendar inline without trigger button
+  inline?: boolean;
 }
 
-// AIDEV-NOTE: Booking.com style date range picker with calendar popup
-// Features: 2-month view, range selection, keyboard navigation, mobile responsive
 const DateRangePicker: React.FC<DateRangePickerProps> = ({
   startDate = null,
   endDate = null,
@@ -59,7 +56,6 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
 
-  // AIDEV-NOTE: Close calendar when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent): void => {
       if (
@@ -79,7 +75,6 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
     };
   }, [isOpen]);
 
-  // AIDEV-NOTE: Keyboard navigation support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (!isOpen) return;
@@ -190,7 +185,6 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
     const monthEnd = endOfMonth(monthDate);
     const days = eachDayOfInterval({ start: monthStart, end: monthEnd });
 
-    // Add empty cells for days before month starts (to align with day of week)
     const startDayOfWeek = getDay(monthStart);
     const emptyDays = Array.from({ length: startDayOfWeek }, (_, i) => i);
 
@@ -217,12 +211,10 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
 
         {/* Calendar days */}
         <div className="grid grid-cols-7 gap-1">
-          {/* Empty cells for alignment */}
           {emptyDays.map((_, index) => (
             <div key={`empty-${index}`} className="p-2" />
           ))}
 
-          {/* Actual days */}
           {days.map((date) => {
             const inRange = isDateInRange(date);
             const isStart = isStartDate(date);
@@ -268,7 +260,6 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
       return format(selectedRange.start, "d 'de' MMMM 'de' yyyy", { locale: ptBR });
     }
 
-    // Check if same month and year
     if (
       isSameMonth(selectedRange.start, selectedRange.end) &&
       selectedRange.start.getFullYear() === selectedRange.end.getFullYear()
@@ -280,7 +271,6 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
       )}`;
     }
 
-    // Different months
     return `${format(selectedRange.start, "d 'de' MMM", { locale: ptBR })} - ${format(
       selectedRange.end,
       "d 'de' MMM 'de' yyyy",
@@ -288,7 +278,6 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
     )}`;
   };
 
-  // Inline mode: render only the calendar without trigger button
   if (inline) {
     return (
       <div ref={containerRef} className={className}>
@@ -387,7 +376,6 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({
     );
   }
 
-  // Default mode with trigger button
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       {/* Input trigger */}

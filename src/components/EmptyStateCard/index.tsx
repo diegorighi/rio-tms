@@ -9,8 +9,6 @@ interface EmptyStateCardProps {
   className?: string;
 }
 
-// AIDEV-NOTE: Empty state card component for sections without data
-// Displays lookup icon, message, and action buttons
 const EmptyStateCard: React.FC<EmptyStateCardProps> = ({
   title,
   config,

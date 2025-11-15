@@ -35,23 +35,19 @@ interface EvolutionChartProps {
   className?: string;
 }
 
-// AIDEV-NOTE: Evolution chart component displaying expenses, revenue, and profit trends
-// Uses Chart.js with combined bar and line chart for comprehensive financial visualization
 const EvolutionChart: React.FC<EvolutionChartProps> = ({
   data,
   isDraggable = false,
   className = '',
 }) => {
 
-  // AIDEV-OPTIMIZE: Consider implementing chart data memoization if data updates frequently
-  // AIDEV-NOTE: Despesas shown as negative values (below zero axis)
   const chartData = {
     labels: data.map(d => d.month),
     datasets: [
       {
         type: 'bar' as const,
         label: 'Despesas',
-        data: data.map(d => -d.despesas), // Negative values to show below zero axis
+        data: data.map(d => -d.despesas),
         backgroundColor: 'rgba(244, 67, 54, 0.6)',
         borderColor: '#F44336',
         borderWidth: 1,
@@ -172,11 +168,8 @@ const EvolutionChart: React.FC<EvolutionChartProps> = ({
     },
   };
 
-  // AIDEV-NOTE: Chart cleanup handled internally by react-chartjs-2
   useEffect(() => {
-    // Component lifecycle management
     return () => {
-      // Cleanup handled by react-chartjs-2
     };
   }, []);
 

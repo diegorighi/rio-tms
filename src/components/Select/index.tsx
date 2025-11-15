@@ -14,8 +14,6 @@ interface SelectProps {
   className?: string;
 }
 
-// AIDEV-NOTE: Custom select component with dropdown styling matching the design
-// Implements keyboard navigation and proper ARIA attributes for accessibility
 const Select: React.FC<SelectProps> = ({
   id,
   label,
