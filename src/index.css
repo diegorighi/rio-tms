@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AIDEV-NOTE: Root font-size set to 62.5% for easier rem calculations (1rem = 10px) */
+:root {
+  font-size: 62.5%;
+
+  /* VW Design System Colors */
+  --vw-blue: #001E50;
+  --vw-teal: #00B8D4;
+  --vw-success: #4CAF50;
+  --vw-error: #F44336;
+  --vw-warning: #FF9800;
+  --vw-background: #F5F7FA;
+  --vw-surface: #FFFFFF;
+  --vw-text-primary: #333333;
+  --vw-text-secondary: #666666;
+  --vw-border: #E0E0E0;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* AIDEV-NOTE: Body font-size set to 1.6rem (16px) as base */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--vw-text-primary);
+  background-color: var(--vw-background);
+}
+
+/* AIDEV-NOTE: Accessibility - Ensure focus indicators are visible */
+*:focus-visible {
+  outline: 2px solid var(--vw-teal);
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vw-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* AIDEV-NOTE: React Grid Layout styles */
+.react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+
+.react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+
+.react-grid-item.resizing {
+  transition: none;
+  z-index: 1;
+  will-change: width, height;
+}
+
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+  will-change: transform;
+}
+
+.react-grid-item.dropping {
+  visibility: hidden;
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: var(--vw-teal);
+  opacity: 0.2;
+  transition-duration: 100ms;
+  z-index: 2;
+  user-select: none;
+}
+
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-right: 2px solid rgba(0, 0, 0, 0.4);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+}
+
+.react-resizable-hide > .react-resizable-handle {
+  display: none;
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-vw-blue {
+    color: var(--vw-blue);
+  }
+
+  .bg-vw-blue {
+    background-color: var(--vw-blue);
+  }
+
+  .text-vw-teal {
+    color: var(--vw-teal);
+  }
+
+  .bg-vw-teal {
+    background-color: var(--vw-teal);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-md);
+  }
+}
